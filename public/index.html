@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karnataka Tourism — Explore Karnataka in 3D</title>
+  <meta name="description" content="Explore Karnataka: Hampi, Mysore Palace, Jog Falls, Coorg, Gokarna and Bandipur. Book your trip online.">
+  <meta name="theme-color" content="#070b16">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;700&amp;family=Noto+Sans+Devanagari:wght@400;500;700&amp;family=Anek+Kannada:wdth,wght@75..125,100..800&amp;family=Anek+Devanagari:wdth,wght@75..125,100..800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/early.js"></script>
+</head>
+<body>
+  <!-- 3D background (WebGL). Falls back to a CSS gradient if WebGL is unavailable. -->
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+
+  <div class="utility">
+    <a class="skip" href="#main">Skip to content</a>
+    <a class="sos" href="support.html">SOS</a>
+    <span class="util-label">Text size</span>
+    <div class="size-btns" role="group" aria-label="Text size">
+      <button type="button" data-size="-1" aria-label="Smaller text">A-</button>
+      <button type="button" data-size="0" aria-label="Normal text">A</button>
+      <button type="button" data-size="1" aria-label="Larger text">A+</button>
+    </div>
+    <button type="button" id="contrastBtn" aria-pressed="false">High contrast</button>
+  </div>
+
+  <header>
+    <nav class="navbar" aria-label="Main">
+      <a class="logo" href="index.html">Karnataka Tourism</a>
+      <select class="lang" id="langSelect" aria-label="Language" data-no-i18n></select>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="treks.html">Treks</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero: the 3D carousel is drawn by js/gl.js on the canvas behind this section -->
+    <section class="hero" data-ring>
+      <div class="hero-fallback" aria-hidden="true">
+        <img src="images/hampi.jpg" alt=""><img src="images/bengaluru.jpg" alt="">
+        <img src="images/gokarna.jpg" alt=""><img src="images/jog-falls.jpg" alt="">
+      </div>
+      <div class="hero-content">
+        <span class="eyebrow"><span class="kn">ಕರ್ನಾಟಕ</span> &mdash; one state, many worlds</span>
+        <h1 data-i18n-html="Explore <span>Karnataka</span>">Explore <span>Karnataka</span></h1>
+        <p class="lead">Your Gateway to Incredible Experiences</p>
+        <div class="hero-actions">
+          <a href="booking.html" class="btn pulse">Book Now</a>
+          <a href="#destinations" class="btn ghost">Top Destinations</a>
+        </div>
+      </div>
+      <div class="ring-ui" aria-live="polite">
+        <button class="ring-btn" id="ringPrev" aria-label="Previous destination">‹</button>
+        <div class="ring-caption"><strong id="ringName">Hampi</strong><span id="ringTag">Drag the carousel or use the arrows</span></div>
+        <button class="ring-btn" id="ringNext" aria-label="Next destination">›</button>
+      </div>
+    </section>
+
+    <!-- Scroll journey: three.js flies the camera between destinations as you scroll -->
+    <section class="journey" id="journey" aria-label="Destination journey">
+      <div class="journey-sticky">
+        <article class="station left"><span class="num">01 · ಹಂಪಿ</span><h2>Hampi</h2><p>Stone chariots and temple towers rise out of a sea of ancient boulders — the lost capital of the Vijayanagara Empire at sunrise.</p><a class="btn" href="booking.html?place=Hampi">Book Hampi</a></article>
+        <article class="station right"><span class="num">02 · ಮೈಸೂರು</span><h2>Mysore Palace</h2><p>Domes, arches and a hundred thousand bulbs: the Indo-Saracenic palace glows at dusk, and blazes during Dussehra.</p><a class="btn" href="booking.html?place=Mysore%20Palace">Book Mysore</a></article>
+        <article class="station left"><span class="num">03 · ಜೋಗ</span><h2>Jog Falls</h2><p>Raja, Rani, Roarer and Rocket plunge into the gorge — thunderous in the monsoon, wrapped in Western Ghats mist.</p><a class="btn" href="booking.html?place=Jog%20Falls">Book Jog Falls</a></article>
+        <article class="station right"><span class="num">04 · ಗೋಕರ್ಣ</span><h2>Gokarna</h2><p>Palms, quiet coves and Om Beach — end the journey watching the sun melt into the Arabian Sea.</p><a class="btn" href="booking.html?place=Gokarna">Book Gokarna</a></article>
+      </div>
+    </section>
+    <nav class="rail" aria-label="Journey progress">
+      <div class="rail-line"><div class="rail-fill"></div></div>
+      <button type="button" aria-label="Hampi"><span>Hampi</span></button>
+      <button type="button" aria-label="Mysore Palace"><span>Mysore</span></button>
+      <button type="button" aria-label="Jog Falls"><span>Jog Falls</span></button>
+      <button type="button" aria-label="Gokarna"><span>Gokarna</span></button>
+    </nav>
+
+    <!-- Featured places -->
+    <section class="statement" aria-label="Karnataka in four lines">
+      <div class="statement-sticky"><p class="statement-text"><span class="beat">Stone temples.</span> <span class="beat">Silk cities.</span> <span class="beat">Forest trails.</span> <span class="beat">One state.</span></p></div>
+    </section>
+    <section id="destinations" class="section panel">
+      <div class="section-inner">
+        <h2 class="reveal">Top Destinations</h2>
+        <p class="sub reveal">Ancient temples, royal palaces, misty hills and wild forests — pick your next escape.</p>
+        <div class="card-container">
+        <div class="reveal d1">
+          <article class="card">
+            <span class="tag">Popular</span>
+            <img src="images/hampi.jpg" alt="Hampi Temple" loading="lazy">
+            <h3>Hampi</h3>
+            <p>A UNESCO World Heritage Site with stunning ancient temples and ruins.</p>
+            <a href="https://en.wikipedia.org/wiki/Hampi" target="_blank" rel="noopener">Learn More →</a>
+          </article>
+        </div>
+        <div class="reveal d2">
+          <article class="card">
+            <span class="tag">Popular</span>
+            <img src="images/mysore-palace.webp" alt="Mysore Palace" loading="lazy">
+            <h3>Mysore Palace</h3>
+            <p>The royal heritage palace of Mysore, known for its grandeur and festivals.</p>
+            <a href="https://en.wikipedia.org/wiki/Mysore_Palace" target="_blank" rel="noopener">Learn More →</a>
+          </article>
+        </div>
+        <div class="reveal d3">
+          <article class="card">
+            <span class="tag">Popular</span>
+            <img src="images/jog-falls.jpg" alt="Jog Falls" loading="lazy">
+            <h3>Jog Falls</h3>
+            <p>One of the highest waterfalls in India, located in Shivamogga district.</p>
+            <a href="https://en.wikipedia.org/wiki/Jog_Falls" target="_blank" rel="noopener">Learn More →</a>
+          </article>
+        </div>
+        <div class="reveal d1">
+          <article class="card">
+            
+            <img src="images/coorg.webp" alt="Coorg Coffee Plantations" loading="lazy">
+            <h3>Coorg</h3>
+            <p>Known as the Scotland of India, Coorg is famous for coffee plantations and waterfalls.</p>
+            <a href="https://en.wikipedia.org/wiki/Kodagu_district" target="_blank" rel="noopener">Learn More →</a>
+          </article>
+        </div>
+        <div class="reveal d2">
+          <article class="card">
+            
+            <img src="images/gokarna.jpg" alt="Om Beach Gokarna" loading="lazy">
+            <h3>Gokarna</h3>
+            <p>A peaceful beach town with scenic views and famous Om Beach.</p>
+            <a href="https://en.wikipedia.org/wiki/Gokarna,_Karnataka" target="_blank" rel="noopener">Learn More →</a>
+          </article>
+        </div>
+        <div class="reveal d3">
+          <article class="card">
+            
+            <img src="images/bandipur.webp" alt="Tiger resting at Bandipur National Park" loading="lazy">
+            <h3>Bandipur National Park</h3>
+            <p>A wildlife sanctuary home to elephants, tigers, and lush greenery.</p>
+            <a href="https://en.wikipedia.org/wiki/Bandipur_National_Park" target="_blank" rel="noopener">Learn More →</a>
+          </article>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pick a theme -->
+    <section class="section themes">
+      <div class="section-inner">
+        <h2 class="reveal">Pick your theme</h2>
+        <p class="sub reveal">Start with what you like: forts, peaks, waterfalls or forest trails.</p>
+        <div class="theme-grid">
+          <a class="theme t1 reveal d1" href="treks.html?type=fort"><h3>Forts</h3><p>Climb to old hill-forts</p></a>
+          <a class="theme t2 reveal d2" href="treks.html?type=peak"><h3>Peaks</h3><p>Reach the high ridges</p></a>
+          <a class="theme t3 reveal d3" href="treks.html?type=waterfall"><h3>Waterfalls</h3><p>Walk to the falls</p></a>
+          <a class="theme t4 reveal d1" href="treks.html?type=forest"><h3>Forest</h3><p>Quiet shaded paths</p></a>
+          <a class="theme t5 reveal d2" href="treks.html?type=trail"><h3>Nature trails</h3><p>Easy walks close to home</p></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Know before you go -->
+    <section class="section know">
+      <div class="section-inner">
+        <h2 class="reveal">Know before you go</h2>
+        <div class="know-grid">
+          <div class="know-tile reveal d1"><h3>Best time</h3><p>October to March is cooler and clearer. Monsoon trails are lush but slippery.</p></div>
+          <div class="know-tile reveal d2"><h3>Forest permits</h3><p>Many treks need a booking on the official Aranya Vihaara portal.</p></div>
+          <div class="know-tile reveal d3"><h3>Getting there</h3><p>Bengaluru is the main gateway by air, rail and road.</p></div>
+          <div class="know-tile reveal d1"><h3>Stay safe</h3><p>Carry water, start early and tell someone your route.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section">
+      <div class="section-inner">
+        <h2 class="reveal">Explore Karnataka</h2>
+        <p class="sub reveal">A few more glimpses of the state.</p>
+        <div class="gallery-container">
+        <figure class="reveal d1"><img src="images/nandi-hills.jpg" alt="Sunrise at Nandi Hills" loading="lazy"><figcaption>Sunrise at Nandi Hills</figcaption></figure>
+        <figure class="reveal d2"><img src="images/chikmagalur.jpg" alt="Chikmagalur waterfall" loading="lazy"><figcaption>Chikmagalur waterfall</figcaption></figure>
+        <figure class="reveal d3"><img src="images/bengaluru.jpg" alt="Bengaluru at dusk" loading="lazy"><figcaption>Bengaluru at dusk</figcaption></figure>
+        <figure class="reveal d1"><img src="images/udupi-ritual.jpg" alt="Fire ritual, coastal Karnataka" loading="lazy"><figcaption>Fire ritual, coastal Karnataka</figcaption></figure>
+        <figure class="reveal d2"><img src="images/badami.jpg" alt="Badami cliffs and temples" loading="lazy"><figcaption>Badami cliffs and temples</figcaption></figure>
+        <figure class="reveal d3"><img src="images/kayaking.jpg" alt="Kayaking in Karnataka" loading="lazy"><figcaption>Kayaking in Karnataka</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section panel">
+      <div class="section-inner reveal">
+        <h2>Contact Us</h2>
+        <p class="sub">We’d love to hear from you! Reach out to us for bookings, inquiries, or assistance.</p>
+        <div class="contact-info">
+          <p><strong>Address:</strong> Karnataka Tourism Office, Bengaluru, Karnataka, India</p>
+          <p><strong>Phone:</strong> +91 98765 43210</p>
+          <p><strong>Email:</strong> <a href="mailto:info@karnatakatourism.com">info@karnatakatourism.com</a></p>
+          <p><strong>Map:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=Karnataka+Tourism+Office+Bengaluru" target="_blank" rel="noopener">View on Google Maps</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year">2026</span> Karnataka Tourism | All Rights Reserved</p>
+  </footer>
+
+  <script src="js/api.js" defer></script>
+  <script src="js/i18n-data.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/cinema.js" defer></script>
+  <script src="js/gsap-fx.js" defer></script>
+  <script src="js/hero-textures.js" defer></script>
+  <script src="js/scene3d.js" defer></script>
+  <script src="js/boot3d.js" defer></script>
+</body>
+</html>

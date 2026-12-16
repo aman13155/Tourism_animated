@@ -1,0 +1,20 @@
+{
+  "name": "karnataka-tourism",
+  "version": "1.2.0",
+  "description": "Karnataka Tourism website with a 3D WebGL hero, bookings, support and admin pages",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:nodb": "USE_FILE_DB=1 node server.js",
+    "create-admin": "node scripts/create-admin.js",
+    "check-db": "node scripts/check-db.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "mongoose": "^8.18.1",
+    "three": "0.160.0",
+    "gsap": "3.12.5"
+  }
+}

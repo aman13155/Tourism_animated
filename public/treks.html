@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trekking — Karnataka Tourism</title>
+  <meta name="description" content="All 37 Karnataka Forest Department (Aranya Vihaara) treks by district, with booking rules.">
+  <meta name="theme-color" content="#070b16">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;700&amp;family=Noto+Sans+Devanagari:wght@400;500;700&amp;family=Anek+Kannada:wdth,wght@75..125,100..800&amp;family=Anek+Devanagari:wdth,wght@75..125,100..800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/early.js"></script>
+</head>
+<body>
+  <!-- 3D background (WebGL). Falls back to a CSS gradient if WebGL is unavailable. -->
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+
+  <div class="utility">
+    <a class="skip" href="#main">Skip to content</a>
+    <a class="sos" href="support.html">SOS</a>
+    <span class="util-label">Text size</span>
+    <div class="size-btns" role="group" aria-label="Text size">
+      <button type="button" data-size="-1" aria-label="Smaller text">A-</button>
+      <button type="button" data-size="0" aria-label="Normal text">A</button>
+      <button type="button" data-size="1" aria-label="Larger text">A+</button>
+    </div>
+    <button type="button" id="contrastBtn" aria-pressed="false">High contrast</button>
+  </div>
+
+  <header>
+    <nav class="navbar" aria-label="Main">
+      <a class="logo" href="index.html">Karnataka Tourism</a>
+      <select class="lang" id="langSelect" aria-label="Language" data-no-i18n></select>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="treks.html" class="active" aria-current="page">Treks</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="content reveal in">
+      <h2>Trekking in Karnataka</h2>
+      <p>All 37 forest-department treks on the Karnataka Forest Department’s Aranya Vihaara portal — from Skandagiri’s sunrise climbs to Kudremukh’s grasslands and Kodachadri’s forests.</p>
+      <p><a class="btn" href="https://aranyavihaara.karnataka.gov.in" target="_blank" rel="noopener noreferrer">Book on the official portal ↗</a></p>
+    </section>
+
+    <section class="section panel">
+      <div class="section-inner">
+        <h2>Before you go</h2>
+        <p class="sub">Rules as reported by the press in 2026 — they change often, so confirm on the portal when you book.</p>
+        <div class="rules">
+          <div class="rule"><strong>Official portal only</strong>Create a login and book/pay on Aranya Vihaara. Avoid agents and look-alike sites.</div>
+          <div class="rule"><strong>Book ahead</strong>At least 2 days in advance and up to 30 days ahead. One login can book up to 10 people.</div>
+          <div class="rule"><strong>Slots &amp; quotas</strong>Morning entry slots (e.g. 6–10 am) and daily quotas that differ per trek.</div>
+          <div class="rule"><strong>Carry your ID</strong>Bring the permit and the original government ID used for the booking.</div>
+          <div class="rule"><strong>Plastic-free</strong>Plastic is banned; bags are checked at the gate.</div>
+          <div class="rule"><strong>Guides</strong>Certified nature guides have been made mandatory on official routes.</div>
+          <div class="rule"><strong>Refunds</strong>Reported: 50% refund if cancelled 7+ days before; none within 7 days.</div>
+          <div class="rule"><strong>Season</strong>Most forest treks are open roughly September–February; some close in the monsoon.</div>
+        </div>
+        <p class="src">Sources: <a href="https://indiahikes.com/karnataka-treks-permit-process" target="_blank" rel="noopener noreferrer">Indiahikes</a> · <a href="https://newskarnataka.com/karnataka/mangaluru/karnataka-forest-department-revises-trekking-booking-rules/23072026/" target="_blank" rel="noopener noreferrer">News Karnataka</a> · <a href="https://www.outlooktraveller.com/News/karnataka-makes-certified-nature-guides-mandatory-for-all-official-trekking-routes" target="_blank" rel="noopener noreferrer">Outlook Traveller</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-inner">
+        <h2>All Aranya Vihaara Treks</h2>
+        <p class="sub">Filter by district or type. Difficulty, distance and fees aren’t shown here — they’re on the official portal.</p>
+        <div class="trek-controls">
+          <input type="search" id="trekSearch" placeholder="Search treks…" aria-label="Search treks">
+          <select id="trekDistrict" aria-label="Filter by district"><option value="">All districts</option></select>
+          <div class="chips" role="group" aria-label="Trek type">
+            <button class="chip" type="button" data-type="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-type="peak" aria-pressed="false">Peaks</button>
+            <button class="chip" type="button" data-type="fort" aria-pressed="false">Forts</button>
+            <button class="chip" type="button" data-type="waterfall" aria-pressed="false">Waterfalls</button>
+            <button class="chip" type="button" data-type="forest" aria-pressed="false">Forest</button>
+            <button class="chip" type="button" data-type="trail" aria-pressed="false">Nature trails</button>
+          </div>
+          <span id="trekCount" class="count" aria-live="polite"></span>
+        </div>
+        <div class="card-container" id="trekGrid"></div>
+        <p class="src">Need a guide or a permit hand-held? <a href="support.html">Contact support</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year">2026</span> Karnataka Tourism | All Rights Reserved</p>
+  </footer>
+
+  <script src="js/api.js" defer></script>
+  <script src="js/i18n-data.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/cinema.js" defer></script>
+  <script src="js/gsap-fx.js" defer></script>
+  <script src="js/treks-data.js" defer></script>
+  <script src="js/treks.js" defer></script>
+  <script src="js/scene3d.js" defer></script>
+  <script src="js/boot3d.js" defer></script>
+</body>
+</html>

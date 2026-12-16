@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Karnataka Tourism</title>
+  <meta name="description" content="Learn about Karnataka’s most loved destinations: Hampi, Mysore Palace, Jog Falls, Coorg and Gokarna.">
+  <meta name="theme-color" content="#070b16">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;700&amp;family=Noto+Sans+Devanagari:wght@400;500;700&amp;family=Anek+Kannada:wdth,wght@75..125,100..800&amp;family=Anek+Devanagari:wdth,wght@75..125,100..800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/early.js"></script>
+</head>
+<body>
+  <!-- 3D background (WebGL). Falls back to a CSS gradient if WebGL is unavailable. -->
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+
+  <div class="utility">
+    <a class="skip" href="#main">Skip to content</a>
+    <a class="sos" href="support.html">SOS</a>
+    <span class="util-label">Text size</span>
+    <div class="size-btns" role="group" aria-label="Text size">
+      <button type="button" data-size="-1" aria-label="Smaller text">A-</button>
+      <button type="button" data-size="0" aria-label="Normal text">A</button>
+      <button type="button" data-size="1" aria-label="Larger text">A+</button>
+    </div>
+    <button type="button" id="contrastBtn" aria-pressed="false">High contrast</button>
+  </div>
+
+  <header>
+    <nav class="navbar" aria-label="Main">
+      <a class="logo" href="index.html">Karnataka Tourism</a>
+      <select class="lang" id="langSelect" aria-label="Language" data-no-i18n></select>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active" aria-current="page">About Us</a></li>
+        <li><a href="treks.html">Treks</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="content reveal">
+      <h2>About Karnataka Tourism</h2>
+      <p>Karnataka is a land of ancient heritage, vibrant culture, and breathtaking landscapes.</p>
+      <p>From world-famous monuments to serene beaches and coffee plantations, Karnataka is a traveler’s paradise.</p>
+      <p>The state is home to UNESCO World Heritage Sites, royal palaces, lush forests, and majestic waterfalls.</p>
+      <p>It offers a unique blend of tradition, history, adventure, and natural beauty.</p>
+      <p>Here are some of the must-visit destinations in Karnataka:</p>
+    </section>
+
+    <section class="section panel">
+      <div class="section-inner">
+        <h2 class="reveal">Top Tourist Destinations</h2>
+        <div class="places-container">
+        <div class="reveal d1">
+          <article class="place-card">
+            <img src="images/hampi.jpg" alt="Hampi" loading="lazy">
+            <div class="info">
+              <h4>Hampi</h4>
+              <p>Hampi, a UNESCO World Heritage Site, was once the capital of the Vijayanagara Empire.</p>
+              <p>It is famous for its ancient temples, stone chariots, and sprawling ruins.</p>
+              <p>Virupaksha Temple and Vittala Temple are architectural marvels here.</p>
+              <p>The boulder-strewn landscapes add to its otherworldly charm.</p>
+              <p>A paradise for history buffs and photographers alike.</p>
+            </div>
+          </article>
+        </div>
+        <div class="reveal d2">
+          <article class="place-card">
+            <img src="images/mysore-palace.webp" alt="Mysore Palace" loading="lazy">
+            <div class="info">
+              <h4>Mysore Palace</h4>
+              <p>Mysore Palace is one of the most magnificent royal palaces in India.</p>
+              <p>Built in Indo-Saracenic style, it features domes, arches, and stained glass windows.</p>
+              <p>The palace glows with thousands of lights during the Dussehra festival.</p>
+              <p>Inside, its ornate halls display paintings, jewelry, and artifacts.</p>
+              <p>It is the pride of Mysore and a cultural icon of Karnataka.</p>
+            </div>
+          </article>
+        </div>
+        <div class="reveal d3">
+          <article class="place-card">
+            <img src="images/jog-falls.jpg" alt="Jog Falls" loading="lazy">
+            <div class="info">
+              <h4>Jog Falls</h4>
+              <p>Jog Falls, located in Shivamogga district, is among India’s tallest waterfalls.</p>
+              <p>It cascades in four distinct streams: Raja, Rani, Roarer, and Rocket.</p>
+              <p>During the monsoon, it transforms into a thunderous spectacle.</p>
+              <p>Surrounding viewpoints provide breathtaking views of the falls.</p>
+              <p>A must-visit for nature lovers and photography enthusiasts.</p>
+            </div>
+          </article>
+        </div>
+        <div class="reveal d1">
+          <article class="place-card">
+            <img src="images/coorg.webp" alt="Coorg" loading="lazy">
+            <div class="info">
+              <h4>Coorg</h4>
+              <p>Coorg, also known as Kodagu, is Karnataka’s coffee capital.</p>
+              <p>It is surrounded by misty hills, lush greenery, and coffee plantations.</p>
+              <p>Abbey Falls and Raja’s Seat are popular attractions here.</p>
+              <p>The region is also famous for its unique Kodava culture and cuisine.</p>
+              <p>A peaceful getaway often called the “Scotland of India.”</p>
+            </div>
+          </article>
+        </div>
+        <div class="reveal d2">
+          <article class="place-card">
+            <img src="images/gokarna.jpg" alt="Gokarna" loading="lazy">
+            <div class="info">
+              <h4>Gokarna</h4>
+              <p>Gokarna is a serene coastal town known for its pristine beaches.</p>
+              <p>Om Beach, shaped like the Om symbol, is a major attraction.</p>
+              <p>The town also has ancient temples with spiritual significance.</p>
+              <p>It’s a favorite spot for backpackers and adventure seekers.</p>
+              <p>Gokarna blends relaxation, spirituality, and natural beauty.</p>
+            </div>
+          </article>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="banner reveal">
+      <h1>Welcome to Karnataka Tourism</h1>
+      <p class="cta"><a class="btn" href="booking.html">Plan your trip</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year">2026</span> Karnataka Tourism | All Rights Reserved</p>
+  </footer>
+
+  <script src="js/api.js" defer></script>
+  <script src="js/i18n-data.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/cinema.js" defer></script>
+  <script src="js/gsap-fx.js" defer></script>
+  <script src="js/scene3d.js" defer></script>
+  <script src="js/boot3d.js" defer></script>
+</body>
+</html>

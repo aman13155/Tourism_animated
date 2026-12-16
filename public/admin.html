@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — Karnataka Tourism</title>
+  <meta name="description" content="Admin dashboard.">
+  <meta name="theme-color" content="#070b16">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;700&amp;family=Noto+Sans+Devanagari:wght@400;500;700&amp;family=Anek+Kannada:wdth,wght@75..125,100..800&amp;family=Anek+Devanagari:wdth,wght@75..125,100..800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/early.js"></script>
+</head>
+<body>
+  <!-- 3D background (WebGL). Falls back to a CSS gradient if WebGL is unavailable. -->
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+
+  <div class="utility">
+    <a class="skip" href="#main">Skip to content</a>
+    <a class="sos" href="support.html">SOS</a>
+    <span class="util-label">Text size</span>
+    <div class="size-btns" role="group" aria-label="Text size">
+      <button type="button" data-size="-1" aria-label="Smaller text">A-</button>
+      <button type="button" data-size="0" aria-label="Normal text">A</button>
+      <button type="button" data-size="1" aria-label="Larger text">A+</button>
+    </div>
+    <button type="button" id="contrastBtn" aria-pressed="false">High contrast</button>
+  </div>
+
+  <header>
+    <nav class="navbar" aria-label="Main">
+      <a class="logo" href="index.html">Karnataka Tourism</a>
+      <select class="lang" id="langSelect" aria-label="Language" data-no-i18n></select>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="treks.html">Treks</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="admin.html" class="active" aria-current="page">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div data-no-i18n>
+    <section id="loginPanel" class="form-page" hidden>
+      <h2>🔐 Admin Sign-in</h2>
+      <p class="sub">Authorised staff only. All sign-in attempts are logged.</p>
+      <form id="adminLoginForm" class="form-card" novalidate>
+        <label for="adminUser">Username</label>
+        <input type="text" id="adminUser" name="username" autocomplete="username" required>
+        <label for="adminPass">Password</label>
+        <input type="password" id="adminPass" name="password" autocomplete="current-password" required>
+        <button type="submit" class="btn">Sign in</button>
+        <p class="msg" id="loginMsg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="form-note">Sessions expire after 20 minutes of inactivity. After 5 wrong passwords the account is locked for 15 minutes.</p>
+    </section>
+
+    <div id="dashboard" hidden>
+      <section class="content">
+        <h2>📊 Admin Dashboard</h2>
+        <p class="sub">Signed in as <strong id="who"></strong> · storage: <span id="storage"></span></p>
+        <div class="admin-head">
+          <button class="btn" id="refresh" type="button">↻ Refresh</button>
+          <button class="btn ghost" id="togglePw" type="button">Change password</button>
+          <button class="btn ghost" id="verifyLog" type="button">Verify audit log</button>
+          <button class="btn ghost" id="logoutBtn" type="button">Sign out</button>
+        </div>
+        <p class="msg" id="verifyMsg" role="status" aria-live="polite"></p>
+      </section>
+      <div class="dashboard">
+        <div class="dashboard-card" id="pwCard" hidden>
+          <h3>🔑 Change password</h3>
+          <form id="pwForm" class="pw-form" novalidate>
+            <input type="password" name="current" placeholder="Current password" autocomplete="current-password" required>
+            <input type="password" name="next" placeholder="New password (12+ characters, letters and numbers)" autocomplete="new-password" minlength="12" required>
+            <input type="password" name="confirm" placeholder="Repeat new password" autocomplete="new-password" required>
+            <button type="submit" class="btn">Update password</button>
+          </form>
+          <p class="msg" id="pwMsg" role="status" aria-live="polite"></p>
+        </div>
+      <div class="dashboard-card">
+        <h3>👥 Registered Users</h3>
+        <div class="table-wrap">
+          <table id="usersTable" class="styled-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Joined</th></tr></thead>
+            <tbody><tr><td class="empty" colspan="3">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="dashboard-card">
+        <h3>🧳 Bookings</h3>
+        <div class="table-wrap">
+          <table id="bookingsTable" class="styled-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Destination</th><th>Travel date</th></tr></thead>
+            <tbody><tr><td class="empty" colspan="4">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="dashboard-card">
+        <h3>💬 Support Requests</h3>
+        <div class="table-wrap">
+          <table id="supportTable" class="styled-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Service</th><th>Details</th><th>Date</th></tr></thead>
+            <tbody><tr><td class="empty" colspan="5">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="dashboard-card">
+        <h3>🛡️ Security audit log (latest 200)</h3>
+        <div class="table-wrap">
+          <table id="auditTable" class="styled-table">
+            <thead><tr><th>Time</th><th>Who</th><th>Action</th><th>IP</th><th>Detail</th></tr></thead>
+            <tbody><tr><td class="empty" colspan="5">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year">2026</span> Karnataka Tourism | All Rights Reserved</p>
+  </footer>
+
+  <script src="js/api.js" defer></script>
+  <script src="js/i18n-data.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/cinema.js" defer></script>
+  <script src="js/gsap-fx.js" defer></script>
+  <script src="js/admin.js" defer></script>
+  <script src="js/scene3d.js" defer></script>
+  <script src="js/boot3d.js" defer></script>
+</body>
+</html>

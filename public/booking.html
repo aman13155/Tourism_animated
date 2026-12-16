@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking — Karnataka Tourism</title>
+  <meta name="description" content="Book your Karnataka trip online.">
+  <meta name="theme-color" content="#070b16">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;700&amp;family=Noto+Sans+Devanagari:wght@400;500;700&amp;family=Anek+Kannada:wdth,wght@75..125,100..800&amp;family=Anek+Devanagari:wdth,wght@75..125,100..800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/early.js"></script>
+</head>
+<body>
+  <!-- 3D background (WebGL). Falls back to a CSS gradient if WebGL is unavailable. -->
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+
+  <div class="utility">
+    <a class="skip" href="#main">Skip to content</a>
+    <a class="sos" href="support.html">SOS</a>
+    <span class="util-label">Text size</span>
+    <div class="size-btns" role="group" aria-label="Text size">
+      <button type="button" data-size="-1" aria-label="Smaller text">A-</button>
+      <button type="button" data-size="0" aria-label="Normal text">A</button>
+      <button type="button" data-size="1" aria-label="Larger text">A+</button>
+    </div>
+    <button type="button" id="contrastBtn" aria-pressed="false">High contrast</button>
+  </div>
+
+  <header>
+    <nav class="navbar" aria-label="Main">
+      <a class="logo" href="index.html">Karnataka Tourism</a>
+      <select class="lang" id="langSelect" aria-label="Language" data-no-i18n></select>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="treks.html">Treks</a></li>
+        <li><a href="booking.html" class="active" aria-current="page">Booking</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="form-page">
+      <h2>Book Your Trip</h2>
+      <p class="sub">Choose a destination and a date — we’ll take care of the rest.</p>
+      <form class="form-card" id="bookingForm" novalidate>
+        <label for="bkName">Your Full Name</label>
+        <input type="text" id="bkName" name="name" autocomplete="name" required>
+
+        <label for="bkEmail">Email Address</label>
+        <input type="email" id="bkEmail" name="email" autocomplete="email" required>
+
+        <label for="bkPlace">Destination</label>
+        <select id="bkPlace" name="place" required>
+          <option value="">-- Select --</option>
+        <option value="Hampi">Hampi</option>
+        <option value="Mysore Palace">Mysore Palace</option>
+        <option value="Jog Falls">Jog Falls</option>
+        <option value="Coorg">Coorg</option>
+        <option value="Gokarna">Gokarna</option>
+        <option value="Bandipur National Park">Bandipur National Park</option>
+        <option value="Chikmagalur">Chikmagalur</option>
+        <option value="Badami">Badami</option>
+        <option value="Nandi Hills">Nandi Hills</option>
+        <option value="Udupi">Udupi</option>
+        </select>
+
+        <label for="bkDate">Travel Date</label>
+        <input type="date" id="bkDate" name="date" required>
+
+        <button type="submit" class="btn">Confirm Booking</button>
+        <p class="msg" id="bookingMsg" role="status" aria-live="polite"></p>
+        <p class="pay-link" id="payLink"><a class="btn" id="payBtn" href="https://rzp.io/rzp/dzwmGR7Q" target="_blank" rel="noopener">Pay securely with Razorpay →</a></p>
+      </form>
+      <p class="form-note">Need something else? <a href="support.html">Contact support</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year">2026</span> Karnataka Tourism | All Rights Reserved</p>
+  </footer>
+
+  <script src="js/api.js" defer></script>
+  <script src="js/i18n-data.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/cinema.js" defer></script>
+  <script src="js/gsap-fx.js" defer></script>
+  <script src="js/forms.js" defer></script>
+  <script src="js/scene3d.js" defer></script>
+  <script src="js/boot3d.js" defer></script>
+</body>
+</html>
